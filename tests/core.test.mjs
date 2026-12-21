@@ -1,5 +1,5 @@
 /**
- * OpenDev Toolkit — unit tests.
+ * Dhivi Toolkit — unit tests.
  *
  * These tests read index.html, extract the delimited CORE LOGIC block (the pure, DOM-free
  * functions that the application actually ships) and execute it inside a sandbox. That means the
@@ -543,7 +543,7 @@ describe('application structure', () => {
       assert.ok(readFileSync(root + f, 'utf8').trim().length > 50, f + ' must not be empty');
     }
     assert.match(readFileSync(root + 'LICENSE', 'utf8'), /MIT License/);
-    assert.match(readFileSync(root + 'README.md', 'utf8'), /# OpenDev Toolkit/);
+    assert.match(readFileSync(root + 'README.md', 'utf8'), /^# (?:OpenDev|Dhivi) Toolkit/m);
     assert.match(readFileSync(root + 'CODE_OF_CONDUCT.md', 'utf8'), /Contributor Covenant/);
   });
 });
