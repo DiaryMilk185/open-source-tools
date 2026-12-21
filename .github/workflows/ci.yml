@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run test suite (no dependencies to install)
+        run: node --test tests/*.test.mjs
+
+  lint:
+    name: Static sanity checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: index.html is a complete document
+        run: |
+          node -e "
+            const fs = require('fs');
+            const h = fs.readFileSync('index.html', 'utf8');
+            const checks = [
+              ['<!DOCTYPE html>', 'doctype'],
+              ['</html>', 'closing tag'],
+              ['@begin-core-logic', 'core logic marker'],
+              ['@end-core-logic', 'core logic marker end'],
+              ['lang=\"en\"', 'html lang attribute'],
+              ['name=\"viewport\"', 'viewport meta'],
+              ['aria-label', 'accessible names'],
+              ['prefers-reduced-motion', 'reduced motion support']
+            ];
+            let bad = 0;
+            for (const [needle, label] of checks) {
+              if (!h.includes(needle)) { console.error('FAIL: missing ' + label + ' (' + needle + ')'); bad++; }
+            }
+            console.log('index.html:', h.length, 'bytes');
+            if (bad) process.exit(1);
+          "
+
+      - name: Documentation files exist
+        run: |
+          for f in README.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CHANGELOG.md LICENSE; do
+            test -s "$f" || { echo "missing or empty: $f"; exit 1; }
+          done
+          echo "all documentation present"
+
+      - name: No absolute network calls carrying user content
+        run: |
+          if grep -nE "fetch\(\s*['\"]https?:" index.html; then
+            echo "FAIL: found fetch() to an absolute URL"; exit 1
+          fi
+          echo "ok: no remote fetch endpoints"
