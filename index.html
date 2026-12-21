@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="OpenDev Toolkit — 20 privacy-first developer utilities that run entirely in your browser. No uploads, no accounts, no telemetry. MIT licensed.">
+<meta name="description" content="Dhivi Toolkit — 20 privacy-first developer utilities that run entirely in your browser. No uploads, no accounts, no telemetry. MIT licensed.">
 <meta name="theme-color" content="#F1EEE7">
-<title>OpenDev Toolkit — 20 privacy-first browser tools</title>
+<title>Dhivi Toolkit — 20 privacy-first browser tools</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
 :root{
@@ -333,9 +333,9 @@ mark.hit{background:var(--accent);color:var(--accent-ink)}
 <div class="app">
   <aside class="rail" id="rail" aria-label="Tool index">
     <div class="rail-top">
-      <a class="mark" href="#/" aria-label="OpenDev Toolkit home">
+      <a class="mark" href="#/" aria-label="Dhivi Toolkit home">
         <span class="mark-sq" aria-hidden="true"></span>
-        <span class="mark-txt"><b>OPENDEV</b> <span class="serif italic">Toolkit</span><br><span class="mono tiny track muted">CLIENT-SIDE · MIT</span></span>
+        <span class="mark-txt"><b>DHIVI</b> <span class="serif italic">Toolkit</span><br><span class="mono tiny track muted">CLIENT-SIDE · MIT</span></span>
       </a>
       <button class="btn-icon" id="railClose" aria-label="Close navigation" style="margin-left:auto">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l10 10M13 3L3 13"/></svg>
@@ -378,7 +378,7 @@ mark.hit{background:var(--accent);color:var(--accent-ink)}
     <main id="view" tabindex="-1"></main>
 
     <footer class="foot">
-      <span>OPEND·EV TOOLKIT — ALL PROCESSING HAPPENS IN THIS TAB</span>
+      <span>DHIVI TOOLKIT — ALL PROCESSING HAPPENS IN THIS TAB</span>
       <span>MIT LICENSE · <a href="#/about">SOURCE &amp; DOCS</a> · <span id="footCount"></span></span>
     </footer>
   </div>
@@ -406,7 +406,7 @@ mark.hit{background:var(--accent);color:var(--accent-ink)}
 <script>
 "use strict";
 /* =========================================================================
-   OpenDev Toolkit — single-file distribution build.
+   Dhivi Toolkit — single-file distribution build.
    Sections: UTIL · CORE LOGIC (pure, unit-tested) · TOOLS · SHELL · BOOT
    ========================================================================= */
 
@@ -1426,7 +1426,7 @@ defineTool({
   desc: 'Pretty-print with 2/4/tab indentation, minify, sort keys recursively, and locate syntax errors by line and column.',
   keywords: 'json format validate pretty minify sort keys parse data api',
   render(body) {
-    const SAMPLE = '{\n  "name": "opendev-toolkit",\n  "version": "1.0.0",\n  "license": "MIT",\n  "private": true,\n  "tools": ["calculator", "password", "qr"],\n  "processing": { "clientSide": true, "uploads": 0 }\n}';
+    const SAMPLE = '{\n  "name": "dhivi-toolkit",\n  "version": "1.0.0",\n  "license": "MIT",\n  "private": true,\n  "tools": ["calculator", "password", "qr"],\n  "processing": { "clientSide": true, "uploads": 0 }\n}';
     const ed = UI.textarea({ rows: 13, placeholder: '{ "paste": "json here" }', 'aria-label': 'JSON input' });
     const gutter = el('div', { class: 'gutter', style: 'height:306px' });
     ed.style.height = '306px';
@@ -1709,7 +1709,7 @@ defineTool({
       el('div', { class: 'grid', style: 'grid-template-columns:minmax(0,1fr) minmax(0,1fr)' }, [
         UI.panel('Source', [src, el('div', { class: 'row', style: 'margin-top:10px' }, [
           UI.btn('Clear', () => { src.value = ''; out.value = ''; }),
-          UI.btn('Load sample', () => { src.value = 'opendev toolkit — 20 client-side tools, no uploads.'; out.value = convertCase('title', src.value); })
+          UI.btn('Load sample', () => { src.value = 'dhivi toolkit — 20 client-side tools, no uploads.'; out.value = convertCase('title', src.value); })
         ])]),
         UI.panel('Converted', [out, el('div', { class: 'row', style: 'margin-top:10px' }, [
           UI.btn('Copy', () => copy(out.value, 'Converted text'), 'btn-primary'),
@@ -1732,7 +1732,7 @@ defineTool({
   desc: 'Side-by-side live preview with headings, lists, tables, blockquotes, fenced code, images and links. Draft persists locally.',
   keywords: 'markdown md editor preview render readme docs table code fence',
   render(body) {
-    const DEFAULT = '# OpenDev Toolkit\n\nA **privacy-first** utility bench — everything runs in this tab.\n\n## Features\n\n- Live preview, no build step\n- `inline code` and fenced blocks\n- Tables, links and images\n\n| Tool | Status |\n| --- | ---: |\n| JSON formatter | working |\n| QR generator | working |\n\n> Nothing you type here ever leaves the browser.\n\n```js\nconst greeting = "hello";\nconsole.log(greeting);\n```\n\nLearn more at [CommonMark](https://spec.commonmark.org/).\n';
+    const DEFAULT = '# Dhivi Toolkit\n\nA **privacy-first** utility bench — everything runs in this tab.\n\n## Features\n\n- Live preview, no build step\n- `inline code` and fenced blocks\n- Tables, links and images\n\n| Tool | Status |\n| --- | ---: |\n| JSON formatter | working |\n| QR generator | working |\n\n> Nothing you type here ever leaves the browser.\n\n```js\nconst greeting = "hello";\nconsole.log(greeting);\n```\n\nLearn more at [CommonMark](https://spec.commonmark.org/).\n';
     let text = store.get('md.doc', DEFAULT);
     let view = 'both';
     const ed = UI.textarea({ rows: 20, 'aria-label': 'Markdown source', spellcheck: 'false' });
@@ -1830,7 +1830,7 @@ defineTool({
     const pat = UI.input({ class: 'inp mono', value: '\\b\\w+@\\w+\\.\\w+\\b', 'aria-label': 'Pattern' });
     const flags = { g: true, i: true, m: false, s: false, u: false, y: false };
     const sample = UI.textarea({ rows: 9, 'aria-label': 'Sample text' });
-    sample.value = 'Contact ada@example.com or ops-team@opendev.io for help.\nTicket #2041 was opened on 2026-02-14.';
+    sample.value = 'Contact ada@example.com or ops-team@example.com for help.\nTicket #2041 was opened on 2026-02-14.';
     const repl = UI.input({ class: 'inp mono', placeholder: 'Replacement, e.g. [redacted]', 'aria-label': 'Replacement' });
     const outBox = el('div', { class: 'out', style: 'min-height:70px' });
     const matchBox = el('div', { class: 'stack-sm' });
@@ -2946,7 +2946,7 @@ defineTool({
       ringFg.setAttribute('stroke-dashoffset', String(C * (1 - frac)));
       timeText.textContent = fmt(remaining);
       modeText.textContent = { focus: 'FOCUS', short: 'SHORT BREAK', long: 'LONG BREAK' }[mode];
-      document.title = running ? fmt(remaining) + ' · ' + modeText.textContent + ' — OpenDev Toolkit' : 'OpenDev Toolkit — 20 privacy-first browser tools';
+      document.title = running ? fmt(remaining) + ' · ' + modeText.textContent + ' — Dhivi Toolkit' : 'Dhivi Toolkit — 20 privacy-first browser tools';
       paintDots();
     }
     let iv = null;
@@ -3044,7 +3044,7 @@ defineTool({
         ])
       ])
     );
-    onDestroy(() => { clearInterval(iv); document.title = 'OpenDev Toolkit — 20 privacy-first browser tools'; });
+    onDestroy(() => { clearInterval(iv); document.title = 'Dhivi Toolkit — 20 privacy-first browser tools'; });
     render();
   }
 });
@@ -3470,7 +3470,7 @@ function renderAbout(view) {
   page.append(el('div', { class: 'page-head' }, [
     el('div', {}, [
       el('div', { class: 'page-id', text: 'About · source · documentation' }),
-      el('h1', { class: 'title', text: 'OpenDev Toolkit' }),
+      el('h1', { class: 'title', text: 'Dhivi Toolkit' }),
       el('p', { class: 'subtitle', text: 'An MIT-licensed, client-only utility platform. This page collects the project documentation, the privacy model, and honest notes about what does and does not work.' })
     ]),
     el('div', { class: 'head-tools' }, [UI.btn('Download source', downloadSource, 'btn-primary'), UI.btn('All tools', () => go('#/'))])
@@ -3566,7 +3566,7 @@ function route(userNav) {
       renderRail();
       renderTool(view, t);
       setCrumb(['Index', t.num + ' ' + t.name.toUpperCase()]);
-      document.title = t.name + ' — OpenDev Toolkit';
+      document.title = t.name + ' — Dhivi Toolkit';
       if (userNav) view.focus({ preventScroll: true });
       markActive();
       return;
@@ -3575,14 +3575,14 @@ function route(userNav) {
   if (hash === '/about') {
     renderAbout(view);
     setCrumb(['Index', 'About & source']);
-    document.title = 'About & source — OpenDev Toolkit';
+    document.title = 'About & source — Dhivi Toolkit';
     markActive();
     if (userNav) view.focus({ preventScroll: true });
     return;
   }
   renderHome(view);
   setCrumb(['Index', 'All tools']);
-  document.title = 'OpenDev Toolkit — 20 privacy-first browser tools';
+  document.title = 'Dhivi Toolkit — 20 privacy-first browser tools';
   markActive();
   if (userNav) view.focus({ preventScroll: true });
 }
@@ -3708,7 +3708,7 @@ function boot() {
   });
 
   window.addEventListener('hashchange', () => route(true));
-  window.addEventListener('beforeunload', () => { runCleanups(); document.title = 'OpenDev Toolkit — 20 privacy-first browser tools'; });
+  window.addEventListener('beforeunload', () => { runCleanups(); document.title = 'Dhivi Toolkit — 20 privacy-first browser tools'; });
   route(false);
   renderRail();
 }

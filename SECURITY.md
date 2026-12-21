@@ -23,7 +23,7 @@ The maintainer will review reports as availability permits.
 
 ## Threat model
 
-OpenDev Toolkit is deliberately a **static, client-only** application. There is no server, no database
+Dhivi Toolkit is deliberately a **static, client-only** application. There is no server, no database
 and no account system, which removes entire classes of attack — but it does not make the app immune to
 problems.
 

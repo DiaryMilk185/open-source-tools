@@ -1,4 +1,4 @@
-# Contributing to OpenDev Toolkit
+# Contributing to Dhivi Toolkit
 
 Thanks for helping make a genuinely private utility suite better. This document explains how to get
 from a clone to a merged pull request.
@@ -20,8 +20,8 @@ By participating you agree to uphold our [Code of Conduct](CODE_OF_CONDUCT.md).
 ## Getting started
 
 ```bash
-git clone https://github.com/<you>/opendev-toolkit.git
-cd opendev-toolkit
+git clone https://github.com/DiaryMilk185/open-source-tools.git
+cd open-source-tools
 npx serve .          # open http://localhost:4173
 npm test             # must pass before you start
 ```

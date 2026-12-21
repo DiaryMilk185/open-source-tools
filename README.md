@@ -1,4 +1,4 @@
-# OpenDev Toolkit
+# Dhivi Toolkit
 
 **20 privacy-first utilities that run entirely in your browser.** No uploads, no accounts, no telemetry, no build step.
 
@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Tools](https://img.shields.io/badge/tools-20-D8451F)](index.html)
 
-OpenDev Toolkit is a single-file web application for developers, students and everyday users who need
+Dhivi Toolkit is a single-file web application for developers, students and everyday users who need
 common utilities but do not want their data leaving the machine. Everything — passwords, images, PDFs,
 text, hashes — is processed with in-browser APIs.
 
@@ -87,7 +87,7 @@ tools, but Web Crypto hashing and clipboard access require a secure context — 
 ## Project structure
 
 ```
-opendev-toolkit/
+open-source-tools/
 ├── index.html                     # the entire application (markup, design system, tools, shell)
 ├── README.md                      # this file
 ├── CONTRIBUTING.md                # how to propose changes
